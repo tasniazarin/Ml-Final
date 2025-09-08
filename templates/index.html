@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login & Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --teal:#4da89c;
+      --teal-dark:#3d8e84;
+      --line:#dfe5e9;
+      --text:#7b8a97;
+    }
+    body{font-family:"Poppins",sans-serif;min-height:100vh;background:#fff;}
+    .screen{min-height:100vh;display:flex;align-items:center;}
+    .left-wrap{position:relative;min-height:60vh;}
+    .curve{position:absolute;inset:0;overflow:hidden;}
+    .curve svg{position:absolute;left:0;top:0;height:100%;width:100%;}
+    .illus{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;height:100%;}
+    .illus img{max-width:50%;height:auto;}
+    .auth{max-width:420px;margin-inline:auto;padding:24px 8px;}
+    .icon-box{
+      width:90px;height:90px;border-radius:50%;
+      background:#e8f6f4;color:var(--teal);
+      display:flex;align-items:center;justify-content:center;
+      font-size:42px;margin:0 auto 20px auto;
+    }
+    .welcome{color:var(--teal);font-weight:700;text-align:center;margin-bottom:28px;}
+    .field{margin-bottom:18px;}
+    .label-row{font-size:.92rem;color:var(--text);margin-bottom:.25rem;}
+    .underline-input{
+      border:none;outline:none;width:100%;
+      border-bottom:2px solid var(--line);
+      padding:10px 2px 12px;font-size:1rem;color:#334155;background:transparent;
+    }
+    .underline-input:focus{border-bottom-color:var(--teal);}
+    .btn-login,.btn-register{
+      display:block;width:100%;
+      border:none;border-radius:999px;
+      padding:12px;font-weight:700;margin-top:10px;
+    }
+    .btn-login{background:var(--teal);color:#fff;}
+    .btn-login:hover{background:var(--teal-dark);}
+    .btn-register{background:#ccc;color:#333;}
+    .btn-register:hover{background:#aaa;}
+    @media (max-width:992px){
+      .left-wrap{order:2;min-height:36vh;}
+      .auth{order:1;padding-top:40px;}
+      .illus img{max-width:30%;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid screen">
+  <div class="row flex-grow-1 w-100 g-0">
+
+    <!-- LEFT CURVE -->
+    <div class="col-lg-6 left-wrap">
+      <div class="curve">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%"  stop-color="#17c97a"/>
+              <stop offset="100%" stop-color="#25b98b"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="800" fill="url(#g)"/>
+          <path d="M1200,0 L1200,800 C900,720 750,600 600,420 C450,240 300,160 0,100 L0,0 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="illus">
+        <img src="image.png" alt="Illustration">
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="col-lg-6 d-flex align-items-center justify-content-center">
+      <div class="auth w-100 px-4 px-md-5">
+
+        <!-- Alert -->
+        <div id="alert" class="alert d-none" role="alert"></div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+          <div class="icon-box"><i class="bi bi-person-circle"></i></div>
+          <h2 class="welcome">WELCOME BACK</h2>
+          <form onsubmit="return loginUser(event)">
+            <div class="field">
+              <div class="label-row">Email</div>
+              <input type="email" id="login-email" class="underline-input" placeholder="Enter your email" required>
+            </div>
+            <div class="field">
+              <div class="label-row">Password</div>
+              <input type="password" id="login-password" class="underline-input" placeholder="Enter your password" required>
+         </div>
+            <button type="submit" class="btn-login">LOGIN</button>
+            <p class="text-center mt-3">Don’t have an account? <a href="#" onclick="toggleForms()">Register</a></p>
+          </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="d-none">
+          <div class="icon-box"><i class="bi bi-person-plus"></i></div>
+          <h2 class="welcome">CREATE ACCOUNT</h2>
+          <form onsubmit="return registerUser(event)">
+            <input type="text" id="reg-name" class="underline-input" placeholder="Name" required>
+            <input type="email" id="reg-email" class="underline-input" placeholder="Email Address" required>
+            <input type="password" id="reg-password" class="underline-input" placeholder="Password" required>
+            <input type="password" id="reg-confirm" class="underline-input" placeholder="Confirm Password" required>
+            <button type="submit" class="btn-login">REGISTER</button>
+            <p class="text-center mt-3">Already have an account? <a href="#" onclick="toggleForms()">Login</a></p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleForms() {
+    document.getElementById('login-form').classList.toggle('d-none');
+    document.getElementById('register-form').classList.toggle('d-none');
+    document.getElementById('alert').classList.add('d-none');
+  }
+
+  function showAlert(message, type = 'danger') {
+    const alert = document.getElementById('alert');
+    alert.textContent = message;
+    alert.className = `alert alert-${type}`;
+    alert.classList.remove('d-none');
+  }
+
+  function registerUser(event) {
+    event.preventDefault();
+    const name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const pass = document.getElementById("reg-password").value;
+    const confirm = document.getElementById("reg-confirm").value;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+
+    if (!emailRegex.test(email)) {
+      showAlert("Please enter a valid email address.");
+      return false;
+    }
+    if (!passwordRegex.test(pass)) {
+      showAlert("Password must be at least 8 characters long and include uppercase, lowercase, a number, and a special character.");
+      return false;
+    }
+    if (pass !== confirm) {
+      showAlert("Passwords do not match.");
+      return false;
+    }
+
+    fetch("register.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(pass)}`
+    })
+    .then(res => res.text())
+    .then(data => {
+      if (data === "success") {
+        showAlert("Registration successful. Please login.", "success");
+        toggleForms();
+      } else {
+        showAlert(data);
+      }
+    });
+
+    return false;
+  }
+
+  function loginUser(event) {
+    event.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const pass = document.getElementById('login-password').value;
+
+    fetch('login.php', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(pass)}`
+    })
+    .then(res => res.text())
+    .then(data => {
+      if (data === 'success') {
+        showAlert("Login successful!", 'success');
+        window.location.href = "Detection_page.html";
+      } else {
+        showAlert(data);
+      }
+    });
+
+    return false;
+  }
+</script>
+</body>
+</html>  
